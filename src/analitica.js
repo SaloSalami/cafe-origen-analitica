@@ -2,10 +2,11 @@ function valorVenta(venta) {
     return venta.cantidad * venta.precio;
 }
 
-function totalVendido(ventas) {
+function totalVendido(ventas, contador) {
     let total = 0;
 
     for (const venta of ventas) {
+        contador.operaciones++;
         total += valorVenta(venta);
     }
 
@@ -22,22 +23,29 @@ function unidadesVendidas(ventas) {
     return total;
 }
 
-function ventaMayor(ventas) {
+function ventaMayor(ventas, contador) {
     let mayor = null;
 
     for (const venta of ventas) {
-        if (
-            mayor === null ||
-            valorVenta(venta) > valorVenta(mayor)
-        ) {
+        contador.operaciones++; // Visitar una venta.
+
+        contador.operaciones++; // Comparar si mayor es null.
+        if (mayor === null) {
             mayor = venta;
+        } else {
+            contador.operaciones++; // Comparar valores de ventas.
+
+            if (valorVenta(venta) > valorVenta(mayor)) {
+                mayor = venta;
+            }
         }
     }
 
     return mayor;
 }
 
-    function ticketPromedio(ventas) {
+
+function ticketPromedio(ventas) {
     let acumulador = 0;
     let contador = 0;
 
@@ -55,19 +63,25 @@ function ventaMayor(ventas) {
     return acumulador / contador;
 }
 
-function ventasPorCiudad(ventas, ciudad) {
+function totalPorCiudad(ventas, ciudad, contador) {
+    
     let total = 0;
 
     for (const venta of ventas) {
-        const ciudadVenta = venta.ciudad.trim().toLowerCase();
-        const ciudadBuscada = ciudad.trim().toLowerCase();
+        contador.operaciones++; // Visitar una venta.
 
-        if (ciudadVenta === ciudadBuscada) {
+        contador.operaciones++; // Comparar ciudades.
+        if (venta.ciudad === ciudad.toLowerCase().trim()) {
             total += valorVenta(venta);
         }
     }
 
     return total;
+}
+
+function primeraVenta(ventas, contador) {
+    contador.operaciones++;
+    return ventas.length > 0 ? ventas[0] : null;
 }
 
 
@@ -77,5 +91,5 @@ module.exports = {
     unidadesVendidas,
     ventaMayor,
     ticketPromedio,
-    ventasPorCiudad
+    totalPorCiudad,
 };
