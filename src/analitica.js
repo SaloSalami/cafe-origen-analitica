@@ -75,11 +75,24 @@ function ticketPromedio(ventas) {
     return acumulador / contador;
 }
 
+function ventasDelDia(ventas, fecha) {
+    return ventas.filter(venta => venta.fecha === fecha);
+}
+
+function normalizarCiudad(ciudad) {
+    return ciudad
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
 function totalPorCiudad(ventas) {
     const totales = {};
 
     for (const venta of ventas) {
-        const ciudad = venta.ciudad.trim().replace(/\s+/g, " ").toLowerCase();
+        const ciudad = normalizarCiudad(venta.ciudad);
 
         totales[ciudad] =
             (totales[ciudad] || 0) + valorVenta(venta);
@@ -90,7 +103,7 @@ function totalPorCiudad(ventas) {
 
 function ventasPorCiudadM(ventas) {
     return ventas.reduce((totales, venta) => {
-        const ciudad = venta.ciudad.trim().replace(/\s+/g, " ").toLowerCase();
+        const ciudad = normalizarCiudad(venta.ciudad);
 
         totales[ciudad] =
             (totales[ciudad] || 0) + valorVenta(venta);
@@ -138,6 +151,7 @@ module.exports = {
     unidadesVendidas,
     ventaMayor,
     ticketPromedio,
+    ventasDelDia,
     topProductosPorValor,
     totalVendidoM,
     unidadesVendidasM,

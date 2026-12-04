@@ -5,7 +5,8 @@ const {
     unidadesVendidasM,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    ventasDelDia
 } = require("./analitica");
 
 function formatearPesos(valor) {
@@ -37,3 +38,21 @@ const topProductos = topProductosPorValor(ventas, 3).map(({ producto, valor }) =
     valor: formatearPesos(valor)
 }));
 console.table(topProductos);
+
+console.log("\n5. RESUMEN DE VENTAS POR DÍA");
+const fechas = ["2026-09-01", "2026-09-07"];
+
+for (const fecha of fechas) {
+    const ventasDia = ventasDelDia(ventas, fecha);
+    const totalDia = totalVendidoM(ventasDia);
+
+    console.log(`Fecha: ${fecha}`);
+    if (ventasDia.length === 0) {
+        console.log("No hubo ventas este día.");
+    }
+    console.table([{
+        cantidadDeVentas: ventasDia.length,
+        unidadesVendidas: unidadesVendidasM(ventasDia),
+        totalVendido: formatearPesos(totalDia)
+    }]);
+}

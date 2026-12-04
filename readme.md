@@ -1,1 +1,0 @@
-actividad de algoritmia trayecto dos

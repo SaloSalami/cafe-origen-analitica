@@ -4,7 +4,7 @@ const ventas = [
         "fecha": "2026-09-01",
         "cliente": "C01",
         "producto": "Origen Huila 500 g",
-        "ciudad": "medellin",
+        "ciudad": "Medell\u00edn",
         "cantidad": 2,
         "precio": 42000
     },
@@ -13,7 +13,7 @@ const ventas = [
         "fecha": "2026-09-01",
         "cliente": "C02",
         "producto": "Origen Nariño 250 g",
-        "ciudad": "bogota",
+        "ciudad": "Bogot\u00e1",
         "cantidad": 1,
         "precio": 26000
     },
@@ -22,7 +22,7 @@ const ventas = [
         "fecha": "2026-09-02",
         "cliente": "C03",
         "producto": "Prensa francesa",
-        "ciudad": "cali",
+        "ciudad": "Cali",
         "cantidad": 1,
         "precio": 95000
     },
@@ -31,7 +31,7 @@ const ventas = [
         "fecha": "2026-09-02",
         "cliente": "C01",
         "producto": "Origen Huila 500 g",
-        "ciudad": "medellin",
+        "ciudad": "Medell\u00edn",
         "cantidad": 1,
         "precio": 42000
     },
@@ -40,7 +40,7 @@ const ventas = [
         "fecha": "2026-09-03",
         "cliente": "C04",
         "producto": "Origen Sierra 500 g",
-        "ciudad": "medellin",
+        "ciudad": "medell\u00edn",
         "cantidad": 3,
         "precio": 45000
     },
@@ -49,7 +49,7 @@ const ventas = [
         "fecha": "2026-09-03",
         "cliente": "C05",
         "producto": "Origen Nariño 250 g",
-        "ciudad": "bogota",
+        "ciudad": "Bogot\u00e1",
         "cantidad": 2,
         "precio": 26000
     },
@@ -58,7 +58,7 @@ const ventas = [
         "fecha": "2026-09-04",
         "cliente": "C02",
         "producto": "Molino manual",
-        "ciudad": "bogota",
+        "ciudad": "Bogot\u00e1",
         "cantidad": 1,
         "precio": 120000
     },
@@ -67,7 +67,7 @@ const ventas = [
         "fecha": "2026-09-04",
         "cliente": "C06",
         "producto": "Origen Huila 500 g",
-        "ciudad": "cali",
+        "ciudad": "Cali",
         "cantidad": 0,
         "precio": 42000
     },
@@ -77,7 +77,7 @@ const ventas = [
         "fecha": "2026-09-05",
         "cliente": "C03",
         "producto": "Origen Sierra 500 g",
-        "ciudad": "cali",
+        "ciudad": "Cali",
         "cantidad": 2,
         "precio": 45000
     },
@@ -86,7 +86,7 @@ const ventas = [
         "fecha": "2026-09-05",
         "cliente": "C07",
         "producto": "Origen Huila 500 g",
-        "ciudad": "pereira",
+        "ciudad": "Pereira",
         "cantidad": 4,
         "precio": 42000
     },
@@ -95,7 +95,7 @@ const ventas = [
         "fecha": "2026-09-06",
         "cliente": "C01",
         "producto": "Prensa francesa",
-        "ciudad": "medellin",
+        "ciudad": "Medell\u00edn",
         "cantidad": 1,
         "precio": 95000
     },
@@ -104,7 +104,7 @@ const ventas = [
         "fecha": "2026-09-06",
         "cliente": "C08",
         "producto": "Origen Nariño 250 g",
-        "ciudad": "bogota",
+        "ciudad": "Bogot\u00e1",
         "cantidad": 3,
         "precio": 26000
     }

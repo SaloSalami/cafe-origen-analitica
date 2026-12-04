@@ -50,7 +50,8 @@ cliente: identificador no necesariamente unico
 
 -error 1: en la venta Id:8 se registra 0 cantidad, podria prescindirse de este dato en la tabla puesto que no suma ni quita
 
--error 2: clientes 1 se repiten no coinciden
+-observacion: el cliente C01 aparece varias veces. No lo tomo como error por si solo, porque un cliente puede hacer varias compras.
+-error 3: Medellin aparece con mayusculas y con tilde escritas diferente; si no se normaliza puede quedar en grupos distintos.
 
 -
 
@@ -117,6 +118,43 @@ INICIO
             Sumar el valor de la venta
     Devolver total
 FIN
+
+
+### Microreto 3: reporte y revision de errores
+
+#### Preguntas de la sesion por funcion
+
+- `valorVenta`: recibe una venta y transforma cantidad por precio; no recorre ni acumula una lista.
+- `totalVendido`: recorro las ventas y acumulo el dinero de cada una.
+- `totalVendidoM`: recorro todas las ventas, no filtro, transformo cada venta en cantidad por precio y acumulo el dinero.
+- `unidadesVendidas`: recorro las ventas y acumulo las unidades.
+- `unidadesVendidasM`: recorro todas las ventas, no filtro ni agrupo y acumulo las cantidades.
+- `ventaMayor`: recorro las ventas y comparo su valor para guardar la de mayor valor.
+- `ticketPromedio`: recorro las ventas, filtro las que tienen cantidad mayor a cero, acumulo su valor y cuento las ventas para sacar el promedio.
+- `ventasDelDia`: recorro las ventas y filtro las que tienen la fecha indicada.
+- `totalPorCiudad`: recorro las ventas, normalizo la ciudad y acumulo el valor de cada venta por ciudad.
+- `ventasPorCiudadM`: recorro las ventas, normalizo la ciudad y acumulo el valor por grupo usando `reduce`.
+- `primeraVenta`: revisa si hay ventas y devuelve la primera; no necesita acumular.
+- `unidadesPorProducto`: recorro las ventas, agrupo por producto y acumulo las unidades.
+- `topProductosPorValor`: recorro las ventas, agrupo y acumulo el valor por producto; despues ordeno una lista nueva y tomo los primeros k.
+
+#### Error 1: ciudades duplicadas por su escritura
+
+- Sintoma: una ciudad aparecia en mas de un grupo, por ejemplo `Bogota` y `bogota `.
+- Entrada que lo produce: dos ventas con esas dos escrituras de ciudad.
+- Hipotesis: el nombre se estaba usando como llave sin limpiar mayusculas, espacios y tildes.
+- Prueba realizada: `node src/verificar.js` agrupa una venta de 26000 en `Bogota` y dos de 26000 en `bogota `; verifica que quede una sola ciudad con 78000.
+- Causa: las cadenas diferentes se guardaban como grupos diferentes.
+- Correccion: `normalizarCiudad` quita espacios de sobra, pasa a minusculas y quita tildes antes de agrupar.
+
+#### Error 2: reporte de un dia sin ventas
+
+- Sintoma: un dia vacio podia dar un promedio `NaN` o fallar si se intentaba leer la primera venta.
+- Entrada que lo produce: buscar `2026-09-07`, fecha que no aparece en los datos.
+- Hipotesis: el calculo no contemplaba que la lista filtrada pudiera quedar vacia.
+- Prueba realizada: `node src/verificar.js` revisa que el dia no tenga ventas, que el total y las unidades sean 0 y que `ticketPromedio` devuelva 0. `node src/reporte.js` muestra el mensaje para ese dia.
+- Causa: al dividir entre cero ventas o asumir que siempre hay un registro, el resultado no es valido.
+- Correccion: `ticketPromedio` devuelve 0 cuando no hay ventas; el reporte comprueba si la lista esta vacia antes de mostrar el mensaje.
 
 
 
