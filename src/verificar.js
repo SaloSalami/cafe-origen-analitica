@@ -1,4 +1,5 @@
 const ventas = require("./datos");
+const { generarVentas } = require("./generador");
 
 const {
     totalVendido,
@@ -9,7 +10,9 @@ const {
     ventasPorCiudadM,
     ventasDelDia,
     ticketPromedio,
-    clientesRecurrentes
+    clientesRecurrentes,
+    totalCiudadCadena,
+    totalCiudadUnaPasada
 } = require("./analitica");
 
 function comparar(nombre, ciclo, metodo) {
@@ -54,3 +57,9 @@ console.log(`Dia sin ventas: ${diaSinVentasCorrecto ? "OK" : "DIFERENTE"}`);
 const recurrentesCorrectos = JSON.stringify(clientesRecurrentes(ventas))
     === JSON.stringify(["C01", "C02", "C03"]);
 console.log(`Clientes recurrentes: ${recurrentesCorrectos ? "OK" : "DIFERENTE"}`);
+
+const ventasGeneradas = generarVentas(10000);
+const totalCadena = totalCiudadCadena(ventasGeneradas, "medellin");
+const totalUnaPasada = totalCiudadUnaPasada(ventasGeneradas, "medellin");
+const totalesIguales = totalCadena === totalUnaPasada;
+console.log(`Totales por ciudad con 10.000 ventas: ${totalesIguales ? "OK" : "DIFERENTE"}`);

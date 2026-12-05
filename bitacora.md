@@ -220,3 +220,13 @@ Con el tiempo de 16.000, estime unos 60 segundos para 100.000; por eso hice esa 
 `includes` tambien busca dentro de `recurrentes`. En el peor caso puede revisar muchos clientes cada vez que encuentra un par igual. Esto puede llevar el costo hasta O(n^3), aunque con los datos generados los tiempos observados se acercan a O(n^2).
 
 Conclusion para la gerente: el reporte compara las compras entre si para encontrar clientes repetidos. Con mas ventas, el trabajo crece muy rapido; 100.000 ya tarda mas de un minuto y un millon podria tardar mas de dos horas.
+
+### Totales por ciudad: recorridos
+
+Con 10.000 ventas, `totalCiudadCadena` y `totalCiudadUnaPasada` dieron el mismo total para Medellin. La comprobacion esta en `node src/verificar.js`.
+
+- La cadena hace 4 recorridos: `map`, `filter`, `map` y `reduce`.
+- La cadena crea 3 arreglos nuevos: uno en cada `map` y otro en `filter`.
+- Una pasada hace 1 recorrido con `for...of` y no crea arreglos nuevos.
+- Ambas tardan O(n). La cadena es O(4n), que se simplifica a O(n) porque se quita la constante 4.
+- La cadena usa O(n) memoria adicional por los arreglos. Una pasada usa O(1) memoria adicional.
