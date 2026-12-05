@@ -199,3 +199,24 @@ Ventas: C01, C02, C01, C03, C02.
 | C03-C02 | 1 |
 
 En total hace 10 comparaciones entre clientes. Con n ventas, compara cada par una vez: n(n-1)/2.
+
+### Clientes recurrentes: tiempos
+
+Use el generador de ventas. Estos fueron los tiempos medidos:
+
+| Ventas | Tiempo |
+|---:|---:|
+| 1.000 | 8,75 ms |
+| 2.000 | 21,247 ms |
+| 4.000 | 83,481 ms |
+| 8.000 | 402,433 ms |
+| 16.000 | 1,545 s |
+| 100.000 | 1 min 18,481 s |
+
+Desde 2.000 ventas, al duplicar los datos el tiempo crece cerca de cuatro veces. Esto coincide con el crecimiento cuadratico de los dos ciclos. Los primeros tiempos tambien dependen del calentamiento de Node.
+
+Con el tiempo de 16.000, estime unos 60 segundos para 100.000; por eso hice esa prueba. El tiempo real fue 1 min 18 s. Para 1.000.000, tomando ese tiempo y multiplicando por 100, estimo 2 h 10 min 48 s.
+
+`includes` tambien busca dentro de `recurrentes`. En el peor caso puede revisar muchos clientes cada vez que encuentra un par igual. Esto puede llevar el costo hasta O(n^3), aunque con los datos generados los tiempos observados se acercan a O(n^2).
+
+Conclusion para la gerente: el reporte compara las compras entre si para encontrar clientes repetidos. Con mas ventas, el trabajo crece muy rapido; 100.000 ya tarda mas de un minuto y un millon podria tardar mas de dos horas.
