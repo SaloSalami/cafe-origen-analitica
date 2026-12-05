@@ -119,6 +119,21 @@ function primeraVenta(ventas, contador) {
     return ventas.length > 0 ? ventas[0] : null;
 }
 
+function clientesRecurrentes(ventas) {
+    const recurrentes = [];
+
+    for (let i = 0; i < ventas.length; i++) {
+        for (let j = i + 1; j < ventas.length; j++) {
+            if (ventas[i].cliente === ventas[j].cliente
+                && !recurrentes.includes(ventas[i].cliente)) {
+                recurrentes.push(ventas[i].cliente);
+            }
+        }
+    }
+
+    return recurrentes;
+}
+
 function unidadesPorProducto(ventas) {
     return ventas.reduce((totales, venta) => {
         const producto = venta.producto;
@@ -160,6 +175,7 @@ module.exports = {
     ventasPorCiudadM,
     unidadesPorProducto,
     totalPorCiudad,
-    primeraVenta
+    primeraVenta,
+    clientesRecurrentes
     
 };

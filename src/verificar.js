@@ -8,7 +8,8 @@ const {
     totalPorCiudad,
     ventasPorCiudadM,
     ventasDelDia,
-    ticketPromedio
+    ticketPromedio,
+    clientesRecurrentes
 } = require("./analitica");
 
 function comparar(nombre, ciclo, metodo) {
@@ -49,3 +50,7 @@ const diaSinVentasCorrecto = diaSinVentas.length === 0
     && unidadesVendidasM(diaSinVentas) === 0
     && ticketPromedio(diaSinVentas) === 0;
 console.log(`Dia sin ventas: ${diaSinVentasCorrecto ? "OK" : "DIFERENTE"}`);
+
+const recurrentesCorrectos = JSON.stringify(clientesRecurrentes(ventas))
+    === JSON.stringify(["C01", "C02", "C03"]);
+console.log(`Clientes recurrentes: ${recurrentesCorrectos ? "OK" : "DIFERENTE"}`);

@@ -186,3 +186,16 @@ Al multiplicar `n` por 10, `totalVendido` y `totalPorCiudad` multiplican sus con
 - `primeraVenta`: **O(1)**. Consulta la longitud y, si existe, la posición cero sin recorrer la lista.
 
 No hay una función **O(n²)** entre las medidas: ninguna ejecuta un recorrido completo de las ventas dentro de otro recorrido completo.
+
+### Clientes recurrentes: traza
+
+Ventas: C01, C02, C01, C03, C02.
+
+| Pares comparados | Resultado |
+|---|---|
+| C01-C02, C01-C01, C01-C03, C01-C02 | 4 |
+| C02-C01, C02-C03, C02-C02 | 3 |
+| C01-C03, C01-C02 | 2 |
+| C03-C02 | 1 |
+
+En total hace 10 comparaciones entre clientes. Con n ventas, compara cada par una vez: n(n-1)/2.
