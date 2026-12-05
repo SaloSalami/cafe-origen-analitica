@@ -88,12 +88,14 @@ function normalizarCiudad(ciudad) {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-function totalPorCiudad(ventas) {
+function totalPorCiudad(ventas, contador = { operaciones: 0 }) {
     const totales = {};
 
     for (const venta of ventas) {
+        contador.operaciones++; // Visitar una venta.
         const ciudad = normalizarCiudad(venta.ciudad);
 
+        contador.operaciones++; // Comprobar si la ciudad ya tiene un total.
         totales[ciudad] =
             (totales[ciudad] || 0) + valorVenta(venta);
     }
@@ -157,6 +159,7 @@ module.exports = {
     unidadesVendidasM,
     ventasPorCiudadM,
     unidadesPorProducto,
-    totalPorCiudad
+    totalPorCiudad,
+    primeraVenta
     
 };

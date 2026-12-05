@@ -158,3 +158,31 @@ FIN
 
 
 
+
+### Microreto 4: predicción y medición de operaciones
+
+#### Predicción (antes de medir)
+
+Si `n` se multiplica por 10, predigo que `totalVendido` hará 10 veces más operaciones, porque recorre cada venta una vez. `ventaMayor` también hará aproximadamente 10 veces más: recorre la lista y compara cada venta con la mayor actual. `totalPorCiudad` hará 10 veces más, pues visita cada venta y comprueba si ya existe el grupo de ciudad. `primeraVenta` conservará el mismo número de operaciones, porque solo consulta la primera posición. Ninguna de estas funciones debería crecer como n².
+
+#### Resultados
+
+Se ejecutó `node src/medir.js` con ventas generadas para cada tamaño. El contador registra una operación por visita al elemento y una por comparación/comprobación instrumentada. En `ventaMayor`, se cuenta la visita, la comprobación `mayor === null` y, salvo para la primera venta, la comparación de valores. En `totalPorCiudad`, se cuenta la visita y la comprobación de si ya hay un total para esa ciudad.
+
+| n | totalVendido | ventaMayor | totalPorCiudad | primeraVenta |
+|---:|---:|---:|---:|---:|
+| 100 | 100 | 299 | 200 | 1 |
+| 1.000 | 1.000 | 2.999 | 2.000 | 1 |
+| 10.000 | 10.000 | 29.999 | 20.000 | 1 |
+| 100.000 | 100.000 | 299.999 | 200.000 | 1 |
+
+#### Comparación y clasificación
+
+Al multiplicar `n` por 10, `totalVendido` y `totalPorCiudad` multiplican sus conteos por 10. `ventaMayor` también lo hace aproximadamente por 10 (por ejemplo, de 299 a 2.999); su conteo exacto es `3n - 1`, por las comparaciones adicionales de la búsqueda del máximo. `primeraVenta` permanece en 1 operación. Los resultados coinciden con la predicción.
+
+- `totalVendido`: **O(n)**. El `for...of` visita cada venta una vez.
+- `ventaMayor`: **O(n)**. Tiene un solo recorrido; las comparaciones dentro de cada vuelta son constantes.
+- `totalPorCiudad`: **O(n)**. Tiene un solo recorrido y una comprobación de agrupación por venta; la cantidad fija de ciudades no agrega otro recorrido anidado.
+- `primeraVenta`: **O(1)**. Consulta la longitud y, si existe, la posición cero sin recorrer la lista.
+
+No hay una función **O(n²)** entre las medidas: ninguna ejecuta un recorrido completo de las ventas dentro de otro recorrido completo.

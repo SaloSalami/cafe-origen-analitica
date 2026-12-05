@@ -25,7 +25,7 @@ for (const n of tamaños) {
     // Ejecutamos las funciones.
     totalVendido(ventas, contadorTotal);
     ventaMayor(ventas, contadorMayor);
-    totalPorCiudad(ventas, "medellin", contadorCiudad);
+    totalPorCiudad(ventas, contadorCiudad);
     primeraVenta(ventas, contadorPrimera);
 
     // Guardamos los resultados.
