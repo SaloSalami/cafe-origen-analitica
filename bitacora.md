@@ -230,3 +230,26 @@ Con 10.000 ventas, `totalCiudadCadena` y `totalCiudadUnaPasada` dieron el mismo 
 - Una pasada hace 1 recorrido con `for...of` y no crea arreglos nuevos.
 - Ambas tardan O(n). La cadena es O(4n), que se simplifica a O(n) porque se quita la constante 4.
 - La cadena usa O(n) memoria adicional por los arreglos. Una pasada usa O(1) memoria adicional.
+
+### Memoria de las funciones
+
+Se cuenta memoria adicional respecto al numero de ventas. Los grupos distintos pueden crecer hasta n.
+
+| Funcion | Espacio | Motivo |
+|---|---|---|
+| `valorVenta` | O(1) | Usa un resultado numerico. |
+| `totalVendido`, `totalVendidoM` | O(1) | Solo guardan el acumulado. |
+| `unidadesVendidas`, `unidadesVendidasM` | O(1) | Solo guardan el acumulado. |
+| `ventaMayor` | O(1) | Guarda una referencia a la venta mayor. |
+| `ticketPromedio` | O(1) | Usa acumulado y contador. |
+| `ventasDelDia` | O(n) | `filter` devuelve un arreglo nuevo. |
+| `normalizarCiudad` | O(1) | Trabaja con una ciudad a la vez. |
+| `totalPorCiudad`, `ventasPorCiudadM` | O(n) | Guardan un total por ciudad distinta. |
+| `totalCiudadCadena` | O(n) | Crea arreglos intermedios proporcionales a las ventas. |
+| `totalCiudadUnaPasada` | O(1) | Solo guarda el total actual. |
+| `primeraVenta` | O(1) | Devuelve una referencia sin copiar la lista. |
+| `clientesRecurrentes` | O(n) | El arreglo de resultado puede crecer con los clientes. |
+| `unidadesPorProducto` | O(n) | Guarda un total por producto distinto. |
+| `topProductosPorValor` | O(n) | Crea mapas y arreglos por producto distinto. |
+
+Dejo `totalCiudadUnaPasada` en el motor para el reporte. Es facil de leer y usa memoria constante; la cadena tambien es O(n) en tiempo, pero crea tres arreglos. En un servidor con memoria limitada, prefiero evitar esos arreglos.
