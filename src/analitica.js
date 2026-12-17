@@ -215,6 +215,42 @@ function comboRegalo(catalogo, valor) {
     return null;
 }
 
+function productoEstrellaPorCiudad(ventas) {
+    const conteosPorCiudad = new Map();
+
+    for (const venta of ventas) {
+        const ciudad = normalizarCiudad(venta.ciudad);
+
+        if (!conteosPorCiudad.has(ciudad)) {
+            conteosPorCiudad.set(ciudad, {
+                nombre: venta.ciudad,
+                productos: new Map()
+            });
+        }
+
+        const conteos = conteosPorCiudad.get(ciudad).productos;
+        conteos.set(venta.producto, (conteos.get(venta.producto) || 0) + 1);
+    }
+
+    return [...conteosPorCiudad].map(([ciudad, datos]) => {
+        let productoEstrella = null;
+        let aparicionesMaximas = 0;
+
+        for (const [producto, apariciones] of datos.productos) {
+            if (apariciones > aparicionesMaximas) {
+                productoEstrella = producto;
+                aparicionesMaximas = apariciones;
+            }
+        }
+
+        return {
+            ciudad: datos.nombre,
+            producto: productoEstrella,
+            apariciones: aparicionesMaximas
+        };
+    });
+}
+
 function clientesRecurrentesSet(ventas) {
     const clientesVistos = new Set();
     const clientesRecurrentes = new Set();
@@ -267,6 +303,7 @@ module.exports = {
     primeraVenta,
     comboRegaloFuerzaBruta,
     comboRegalo,
+    productoEstrellaPorCiudad,
     clientesRecurrentes,
     clientesRecurrentesSet,
     comprasPorCliente,

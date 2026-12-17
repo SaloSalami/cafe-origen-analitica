@@ -287,3 +287,5 @@ Dejo `totalCiudadUnaPasada` en el motor para el reporte. Es facil de leer y usa 
 `comboRegaloFuerzaBruta` prueba cada par distinto: O(n^2) tiempo y O(1) espacio adicional. `comboRegalo` guarda precios vistos en un Map y busca el complemento en una pasada: O(n) tiempo promedio y O(n) espacio.
 
 Para $87.000, la pasada guarda Origen Nariño ($26.000) y luego Origen Huila ($42.000). Al llegar a Origen Sierra ($45.000), busca $42.000; lo encuentra en el Map y devuelve Huila y Sierra. Los dos métodos también se comprobaron con $61.000 y con $1, que no tiene combinación.
+
+`productoEstrellaPorCiudad` cuenta en un Map por ciudad y producto: O(n) tiempo promedio y O(n) espacio. Si hay empate, conserva el producto que apareció primero en las ventas.
