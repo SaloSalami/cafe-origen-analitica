@@ -303,3 +303,5 @@ La fuerza bruta vuelve a sumar cada bloque: O((n-k+1)k), espacio O(1). La ventan
 | 3 | 3.090 |
 
 La mejor semana inicia el día 24 y suma 3.670 miles. En una ejecución, fuerza bruta y ventana dieron el mismo resultado en septiembre y en 100.000 días; tardaron 3,899 ms y 1,297 ms, respectivamente, para los datos generados. `k` fue 7.
+
+`parMasCercano` ordena una copia del catálogo numéricamente y recorre con dos punteros: O(n log n) por ordenar, luego O(n) por recorrer; O(n) espacio por la copia. Para $100.000, los precios ordenados (miles) son 18, 26, 35, 42, 45, 79, 95 y 120. Traza: 18+120=138, excede, baja el puntero derecho; 18+95=113, excede, vuelve a bajar; 18+79=97, cabe y queda como mejor par, así que sube el izquierdo; 26+79=105, excede y baja el derecho; 26+45=71, cabe pero no mejora 97. Los punteros continúan hasta cruzarse. Devuelve filtros y Huila 1 kg por $97.000.

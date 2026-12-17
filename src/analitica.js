@@ -320,6 +320,30 @@ function mejorSemana(dias, k) {
     return { total: mejorTotal, diaInicio };
 }
 
+function parMasCercano(catalogo, presupuesto) {
+    const productos = [...catalogo].sort((a, b) => a.precio - b.precio);
+    let izquierda = 0;
+    let derecha = productos.length - 1;
+    let mejorPar = null;
+    let mejorSuma = -Infinity;
+
+    while (izquierda < derecha) {
+        const suma = productos[izquierda].precio + productos[derecha].precio;
+
+        if (suma <= presupuesto) {
+            if (suma > mejorSuma) {
+                mejorSuma = suma;
+                mejorPar = [productos[izquierda], productos[derecha]];
+            }
+            izquierda++;
+        } else {
+            derecha--;
+        }
+    }
+
+    return mejorPar;
+}
+
 function clientesRecurrentesSet(ventas) {
     const clientesVistos = new Set();
     const clientesRecurrentes = new Set();
@@ -376,6 +400,7 @@ module.exports = {
     primerClienteUnico,
     mejorSemanaBruta,
     mejorSemana,
+    parMasCercano,
     clientesRecurrentes,
     clientesRecurrentesSet,
     comprasPorCliente,
