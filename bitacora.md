@@ -289,3 +289,5 @@ Dejo `totalCiudadUnaPasada` en el motor para el reporte. Es facil de leer y usa 
 Para $87.000, la pasada guarda Origen Nariño ($26.000) y luego Origen Huila ($42.000). Al llegar a Origen Sierra ($45.000), busca $42.000; lo encuentra en el Map y devuelve Huila y Sierra. Los dos métodos también se comprobaron con $61.000 y con $1, que no tiene combinación.
 
 `productoEstrellaPorCiudad` cuenta en un Map por ciudad y producto: O(n) tiempo promedio y O(n) espacio. Si hay empate, conserva el producto que apareció primero en las ventas.
+
+`primerClienteUnico` cuenta clientes en un primer recorrido y busca en el orden original en un segundo: O(n) tiempo y O(u) espacio. En el Día 1 devuelve C04.

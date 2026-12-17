@@ -251,6 +251,26 @@ function productoEstrellaPorCiudad(ventas) {
     });
 }
 
+function primerClienteUnico(ventas) {
+    const comprasPorCliente = new Map();
+
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+        comprasPorCliente.set(
+            cliente,
+            (comprasPorCliente.get(cliente) || 0) + 1
+        );
+    }
+
+    for (const venta of ventas) {
+        if (comprasPorCliente.get(venta.cliente) === 1) {
+            return venta.cliente;
+        }
+    }
+
+    return null;
+}
+
 function clientesRecurrentesSet(ventas) {
     const clientesVistos = new Set();
     const clientesRecurrentes = new Set();
@@ -304,6 +324,7 @@ module.exports = {
     comboRegaloFuerzaBruta,
     comboRegalo,
     productoEstrellaPorCiudad,
+    primerClienteUnico,
     clientesRecurrentes,
     clientesRecurrentesSet,
     comprasPorCliente,

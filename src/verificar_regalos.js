@@ -4,7 +4,8 @@ const ventasDia1 = require("./datos");
 const {
     comboRegalo,
     comboRegaloFuerzaBruta,
-    productoEstrellaPorCiudad
+    productoEstrellaPorCiudad,
+    primerClienteUnico
 } = require("./analitica");
 
 function nombres(combo) {
@@ -34,3 +35,12 @@ assert.deepEqual(
     ]
 );
 console.log("Producto estrella por ciudad: OK");
+
+assert.equal(primerClienteUnico(ventasDia1), "C04");
+assert.equal(
+    primerClienteUnico([{ cliente: "A" }, { cliente: "B" }, { cliente: "B" }]),
+    "A"
+);
+assert.equal(primerClienteUnico([{ cliente: "A" }, { cliente: "A" }]), null);
+assert.equal(primerClienteUnico([]), null);
+console.log("Primer cliente único: OK");
