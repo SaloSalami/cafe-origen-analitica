@@ -291,3 +291,15 @@ Para $87.000, la pasada guarda Origen Nariño ($26.000) y luego Origen Huila ($4
 `productoEstrellaPorCiudad` cuenta en un Map por ciudad y producto: O(n) tiempo promedio y O(n) espacio. Si hay empate, conserva el producto que apareció primero en las ventas.
 
 `primerClienteUnico` cuenta clientes en un primer recorrido y busca en el orden original en un segundo: O(n) tiempo y O(u) espacio. En el Día 1 devuelve C04.
+
+### Parte 11: mejor semana
+
+La fuerza bruta vuelve a sumar cada bloque: O((n-k+1)k), espacio O(1). La ventana deslizante suma la primera semana y después resta el día que sale y suma el que entra: O(n) tiempo y O(1) espacio.
+
+| Inicio (día de septiembre) | Total (miles) |
+| ---: | ---: |
+| 1 | 3.230 |
+| 2 | 3.210 |
+| 3 | 3.090 |
+
+La mejor semana inicia el día 24 y suma 3.670 miles. En una ejecución, fuerza bruta y ventana dieron el mismo resultado en septiembre y en 100.000 días; tardaron 3,899 ms y 1,297 ms, respectivamente, para los datos generados. `k` fue 7.

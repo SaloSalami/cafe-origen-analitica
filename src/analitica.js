@@ -271,6 +271,55 @@ function primerClienteUnico(ventas) {
     return null;
 }
 
+function mejorSemanaBruta(dias, k) {
+    if (!Number.isInteger(k) || k <= 0 || k > dias.length) {
+        return null;
+    }
+
+    let mejorTotal = -Infinity;
+    let diaInicio = 1;
+
+    for (let inicio = 0; inicio <= dias.length - k; inicio++) {
+        let total = 0;
+
+        for (let offset = 0; offset < k; offset++) {
+            total += dias[inicio + offset];
+        }
+
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            diaInicio = inicio + 1;
+        }
+    }
+
+    return { total: mejorTotal, diaInicio };
+}
+
+function mejorSemana(dias, k) {
+    if (!Number.isInteger(k) || k <= 0 || k > dias.length) {
+        return null;
+    }
+
+    let total = 0;
+    for (let i = 0; i < k; i++) {
+        total += dias[i];
+    }
+
+    let mejorTotal = total;
+    let diaInicio = 1;
+
+    for (let entra = k; entra < dias.length; entra++) {
+        total += dias[entra] - dias[entra - k];
+
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            diaInicio = entra - k + 2;
+        }
+    }
+
+    return { total: mejorTotal, diaInicio };
+}
+
 function clientesRecurrentesSet(ventas) {
     const clientesVistos = new Set();
     const clientesRecurrentes = new Set();
@@ -325,6 +374,8 @@ module.exports = {
     comboRegalo,
     productoEstrellaPorCiudad,
     primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana,
     clientesRecurrentes,
     clientesRecurrentesSet,
     comprasPorCliente,
