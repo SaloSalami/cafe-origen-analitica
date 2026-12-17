@@ -1,0 +1,19 @@
+const assert = require("node:assert/strict");
+const catalogo = require("./catalogo");
+const { comboRegalo, comboRegaloFuerzaBruta } = require("./analitica");
+
+function nombres(combo) {
+    return combo?.map(producto => producto.nombre).sort() ?? null;
+}
+
+const casos = [
+    { valor: 87000, esperado: ["Origen Huila 500 g", "Origen Sierra 500 g"] },
+    { valor: 61000, esperado: ["Origen Nariño 250 g", "Taza de cerámica"] },
+    { valor: 1, esperado: null }
+];
+
+for (const { valor, esperado } of casos) {
+    assert.deepEqual(nombres(comboRegaloFuerzaBruta(catalogo, valor)), esperado);
+    assert.deepEqual(nombres(comboRegalo(catalogo, valor)), esperado);
+    console.log(`Regalo $${valor.toLocaleString("es-CO")}: OK`);
+}
