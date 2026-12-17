@@ -157,6 +157,34 @@ FIN
 - Correccion: `ticketPromedio` devuelve 0 cuando no hay ventas; el reporte comprueba si la lista esta vacia antes de mostrar el mensaje.
 
 
+### Microreto 9: clientes recurrentes con Set
+
+#### Metodo de resolucion
+
+1. **Entender:** la entrada es un arreglo de ventas; cada venta debe tener un identificador `cliente`. La salida es un arreglo con cada cliente que aparece en dos o mas ventas, sin duplicados. Una lista vacia produce una lista vacia. Una venta de un cliente no lo hace recurrente. Se asume que el identificador de cliente existe y se compara tal como viene en los datos.
+2. **Ejemplos y casos borde:** con clientes `A, B, A`, el resultado es `A`; con `A, A, A`, el resultado sigue siendo `A` una sola vez; con `A, B` o con una lista vacia, no hay recurrentes. Las ventas que comparten cliente cuentan aunque tengan cantidad cero, porque se cuentan compras/ registros de venta, no unidades.
+3. **Fuerza bruta:** para cada venta, recorrer todas las demas ventas y contar cuantas tienen el mismo cliente; incluirlo si aparece al menos dos veces y evitar agregarlo repetidamente. Esto cuesta O(n^2) tiempo y hasta O(u) memoria para el resultado, donde n es el numero de ventas y u la cantidad de clientes distintos.
+4. **Idea de optimizacion:** registrar en un Set los clientes vistos. Si un cliente vuelve a aparecer, agregarlo al Set de recurrentes. Las busquedas e inserciones de Set tienen costo promedio O(1), asi que se hace una pasada: O(n) tiempo y O(u) memoria auxiliar en el peor caso.
+5. **Implementar:** `clientesRecurrentesSet(ventas)` usa `clientesVistos.has` y `.add`, junto con `clientesRecurrentes.add`; retorna los recurrentes como arreglo.
+6. **Probar:** se compararon los resultados ordenados con los datos del Dia 1 y 5.000 ventas generadas; tambien se midieron los tres metodos.
+
+#### Implementacion Set
+
+La funcion hace una sola pasada. `clientesVistos` detecta la segunda aparicion y `clientesRecurrentes` garantiza que cada identificador salga una sola vez. La complejidad es O(n) tiempo promedio y O(u) memoria.
+
+#### Comparacion y medicion
+
+Se compararon los resultados ordenados con las ventas del Dia 1 y 5.000 ventas generadas; las tres versiones coincidieron. Tiempos en ms (una ejecucion local):
+
+| Ventas | Original | Set | Map |
+| ---: | ---: | ---: | ---: |
+| 1.000 | 3.00 | 0.61 | 2.61 |
+| 10.000 | 178.90 | 4.09 | 4.78 |
+| 100.000 | omitida | 60.64 | 28.30 |
+
+La original se omitio en 100.000 por su costo cuadratico. Set y Map crecieron de forma aproximadamente lineal y quedaron bajo un segundo en esta medicion. La optimizacion usa O(u) memoria auxiliar para guardar clientes vistos o conteos, ademas del arreglo resultado.
+
+
 
 
 ### Microreto 4: predicción y medición de operaciones

@@ -146,18 +146,18 @@ function primeraVenta(ventas, contador) {
 }
 
 function clientesRecurrentes(ventas) {
-    const recurrentes = [];
+    const recurrentes = new Set();
 
     for (let i = 0; i < ventas.length; i++) {
         for (let j = i + 1; j < ventas.length; j++) {
-            if (ventas[i].cliente === ventas[j].cliente
-                && !recurrentes.includes(ventas[i].cliente)) {
-                recurrentes.push(ventas[i].cliente);
+            if (ventas[i].cliente === ventas[j].cliente) {
+                recurrentes.add(ventas[i].cliente);
+                break;
             }
         }
     }
 
-    return recurrentes;
+    return [...recurrentes];
 }
 
 function unidadesPorProducto(ventas) {
@@ -187,6 +187,39 @@ function topProductosPorValor(ventas, k) {
         .slice(0, k);
 }
 
+function clientesRecurrentesSet(ventas) {
+    const clientesVistos = new Set();
+    const clientesRecurrentes = new Set();
+
+    for (const venta of ventas) {
+        if (clientesVistos.has(venta.cliente)) {
+            clientesRecurrentes.add(venta.cliente);
+        } else {
+            clientesVistos.add(venta.cliente);
+        }
+    }
+
+    return [...clientesRecurrentes];
+}
+
+function comprasPorCliente(ventas) {
+    const compras = new Map();
+
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+        const cantidad = compras.has(cliente) ? compras.get(cliente) : 0;
+        compras.set(cliente, cantidad + 1);
+    }
+
+    return compras;
+}
+
+function clientesRecurrentesMap(ventas) {
+    return [...comprasPorCliente(ventas)]
+        .filter(([, compras]) => compras > 1)
+        .map(([cliente]) => cliente);
+}
+
 
 module.exports = {
     valorVenta,
@@ -204,6 +237,9 @@ module.exports = {
     totalCiudadCadena,
     totalCiudadUnaPasada,
     primeraVenta,
-    clientesRecurrentes
+    clientesRecurrentes,
+    clientesRecurrentesSet,
+    comprasPorCliente,
+    clientesRecurrentesMap
     
 };
