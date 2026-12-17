@@ -187,6 +187,34 @@ function topProductosPorValor(ventas, k) {
         .slice(0, k);
 }
 
+function comboRegaloFuerzaBruta(catalogo, valor) {
+    for (let i = 0; i < catalogo.length; i++) {
+        for (let j = i + 1; j < catalogo.length; j++) {
+            if (catalogo[i].precio + catalogo[j].precio === valor) {
+                return [catalogo[i], catalogo[j]];
+            }
+        }
+    }
+
+    return null;
+}
+
+function comboRegalo(catalogo, valor) {
+    const preciosVistos = new Map();
+
+    for (const producto of catalogo) {
+        const complemento = valor - producto.precio;
+
+        if (preciosVistos.has(complemento)) {
+            return [preciosVistos.get(complemento), producto];
+        }
+
+        preciosVistos.set(producto.precio, producto);
+    }
+
+    return null;
+}
+
 function clientesRecurrentesSet(ventas) {
     const clientesVistos = new Set();
     const clientesRecurrentes = new Set();
@@ -237,6 +265,8 @@ module.exports = {
     totalCiudadCadena,
     totalCiudadUnaPasada,
     primeraVenta,
+    comboRegaloFuerzaBruta,
+    comboRegalo,
     clientesRecurrentes,
     clientesRecurrentesSet,
     comprasPorCliente,

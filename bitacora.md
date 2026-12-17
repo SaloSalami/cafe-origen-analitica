@@ -281,3 +281,7 @@ Se cuenta memoria adicional respecto al numero de ventas. Los grupos distintos p
 | `topProductosPorValor` | O(n) | Crea mapas y arreglos por producto distinto. |
 
 Dejo `totalCiudadUnaPasada` en el motor para el reporte. Es facil de leer y usa memoria constante; la cadena tambien es O(n) en tiempo, pero crea tres arreglos. En un servidor con memoria limitada, prefiero evitar esos arreglos.
+
+### Parte 10: combos de regalo
+
+`comboRegaloFuerzaBruta` prueba cada par distinto: O(n^2) tiempo y O(1) espacio adicional. `comboRegalo` guarda precios vistos en un Map y busca el complemento en una pasada: O(n) tiempo promedio y O(n) espacio.
