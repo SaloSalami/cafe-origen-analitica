@@ -312,3 +312,22 @@ Comparé contra fuerza bruta en catálogos sintéticos con precios 1..n y presup
 | ---: | ---: | ---: |
 | 1.000 | 1,78 | 0,12 |
 | 10.000 | 174,51 | 0,53 |
+
+### Cierre de semana: 12 MiniRetos
+
+| MiniReto | Trabajo y estrategia aplicada |
+|---:|---|
+| 1 | Exploré las 12 ventas, describí sus campos y anoté problemas de calidad de datos. |
+| 2 | Diseñé en pasos el cálculo de ventas, unidades, promedios y agrupaciones antes de programar. |
+| 3 | Integré el primer reporte y corregí la normalización de ciudades y el caso de días vacíos. |
+| 4 | Predije y conté operaciones; comparé el crecimiento observado con O(n) y O(1). |
+| 5 | Organicé las funciones de analítica para resumir valores, unidades, productos y ciudades. |
+| 6 | Generé datos sintéticos de distintos tamaños y medí las funciones con el mismo método. |
+| 7 | Comparé varias formas de agrupar ventas por ciudad y elegí el recorrido de una pasada. |
+| 8 | Analicé clientes recurrentes con pares y registré el costo de la búsqueda por fuerza bruta. |
+| 9 | Reemplacé la comparación repetida por Set y Map; verifiqué que las versiones coincidieran. |
+| 10 | Resolví complementos y frecuencias con Map; encontré clientes únicos con dos recorridos. |
+| 11 | Usé ventana deslizante para semanas y dos punteros para pares bajo presupuesto. |
+| 12 | Integré un reporte ejecutable, medí v0.1 frente a v1.0 y preparé la documentación de entrega. |
+
+La estrategia común fue entender entradas, salidas y bordes; establecer un resultado de referencia; optimizar con la estructura apropiada; comparar resultados; y medir antes de cerrar la bitácora.
